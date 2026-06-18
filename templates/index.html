@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Portfolio Tracker </title>
+    
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons for clean dashboard elements -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Style Sheet  -->
+     <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="bg-gradient-glow"></div>
+    
+    <div class="dashboard-container">
+        <!-- Dashboard Header -->
+        <header class="dashboard-header animate-fade-in">
+            <div class="logo-area">
+                <div class="logo-icon-wrapper">
+                    <i data-lucide="trending-up" class="logo-icon"></i>
+                </div>
+                <div>
+                    <h1 class="gradient-text">StockFlow</h1>
+                    <p class="tagline">Smart Portfolio Analytics & Value Estimator</p>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Toast Notifications Area -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <main class="dashboard-grid">
+            <!-- Left Side: Market Overview / Supported Assets -->
+            <section class="grid-card assets-panel animate-slide-in" style="--delay: 1;">
+                <div class="card-header">
+                    <i data-lucide="line-chart" class="header-icon"></i>
+                    <h2>Supported Markets</h2>
+                </div>
+                <p class="section-desc">Click any stock card to autofill the calculator form instantly.</p>
+                
+                <div id="stocks-list" class="stocks-list">
+                    <!-- Loading placeholder assets -->
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+            </section>
+
+            <!-- Center Column: Calculator Form -->
+            <section class="grid-card calculator-panel animate-slide-in" style="--delay: 2;">
+                <div class="card-header">
+                    <i data-lucide="calculator" class="header-icon"></i>
+                    <h2>Investment Calculator</h2>
+                </div>
+                
+                <form id="calculator-form" class="calculator-form">
+                    <div class="form-group">
+                        <label for="stock-symbol">Stock Ticker Symbol</label>
+                        <div class="input-with-icon">
+                            <i data-lucide="search" class="field-icon"></i>
+                            <input 
+                                type="text" 
+                                id="stock-symbol" 
+                                placeholder="e.g., AAPL" 
+                                autocomplete="off" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stock-quantity">Quantity of Shares</label>
+                        <div class="input-with-icon">
+                            <i data-lucide="coins" class="field-icon"></i>
+                            <input 
+                                type="number" 
+                                id="stock-quantity" 
+                                placeholder="Enter share amount" 
+                                min="0.0001" 
+                                step="any" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="submit-btn">
+                        <span>Calculate Valuation</span>
+                        <i data-lucide="sparkles" class="btn-icon"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Column: Live Result Card -->
+            <section class="grid-card result-panel animate-slide-in" style="--delay: 3;">
+                <div class="card-header">
+                    <i data-lucide="wallet" class="header-icon"></i>
+                    <h2>Calculation Details</h2>
+                </div>
+                
+                <div id="result-placeholder" class="result-placeholder active">
+                    <i data-lucide="activity" class="placeholder-icon pulsing"></i>
+                    <p>Enter stock symbol and quantity to calculate portfolio value.</p>
+                </div>
+
+                <div id="result-display" class="result-display">
+                    <div class="result-card-header">
+                        <div class="ticker-badge" id="res-symbol">-</div>
+                        <div class="ticker-details">
+                            <span class="label">Asset Class</span>
+                            <span class="val">Common Stock</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-metrics">
+                        <div class="metric-row">
+                            <span class="metric-label">Share Price:</span>
+                            <span class="metric-value font-highlight" id="res-price">0.00</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Quantity:</span>
+                            <span class="metric-value font-highlight" id="res-qty">0.00</span>
+                        </div>
+                        <div class="metric-divider"></div>
+                        <div class="metric-row total-row">
+                            <span class="metric-label">Valuation:</span>
+                            <span class="metric-value total-value" id="res-total">0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-footer">
+                        <i data-lucide="check-circle" class="success-icon"></i>
+                        <span>Saved to txt & csv files.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Row: Portfolio Calculation History -->
+            <section class="grid-card history-panel full-width animate-slide-in" style="--delay: 4;">
+                <div class="card-header-with-actions">
+                    <div class="card-header">
+                        <i data-lucide="history" class="header-icon"></i>
+                        <h2>Recent Estimations History</h2>
+                    </div>
+                    <button id="refresh-history-btn" class="icon-action-btn" title="Refresh History">
+                        <i data-lucide="refresh-cw"></i>
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Ticker</th>
+                                <th>Price per Share</th>
+                                <th>Shares Quantity</th>
+                                <th>Total Valuation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-rows">
+                            <!-- Injected dynamically via script.js -->
+                            <tr>
+                                <td colspan="5" class="table-empty">
+                                    No calculations logged yet. Make your first estimation!
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+
+    </div>
+
+    <!-- Script file -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
