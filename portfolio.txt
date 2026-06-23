@@ -11,3 +11,5 @@
 [2026-06-18 10:24:30] Symbol: GOOGL | Price: 150.00 | Quantity: 5.0 | Total Investment: 750.00
 [2026-06-18 10:27:33] Symbol: AAPL | Price: 180.00 | Quantity: 3.0 | Total Investment: 540.00
 [2026-06-18 10:28:12] Symbol: GOOGL | Price: 150.00 | Quantity: 10.0 | Total Investment: 1,500.00
+[2026-06-18 11:10:01] Symbol: MSFT | Price: 400.00 | Quantity: 2.0 | Total Investment: 800.00
+[2026-06-23 13:20:45] Symbol: GOOGL | Price: 150.00 | Quantity: 10.0 | Total Investment: 1,500.00
